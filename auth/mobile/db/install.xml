@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="auth/mobile/db" VERSION="20200615" COMMENT="XMLDB file for Moodle auth/mobile"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+    <TABLES>
+        <TABLE NAME="mobile_registration" COMMENT="The info for each registration.">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"
+                       COMMENT="Standard Moodle primary key."/>
+                <FIELD NAME="mobile" TYPE="char" LENGTH="11" NOTNULL="true" SEQUENCE="false"
+                       COMMENT="mobile number to verify registration."/>
+                <FIELD NAME="temp_password" TYPE="char" LENGTH="6" NOTNULL="true" SEQUENCE="false"
+                       COMMENT="temp password to registration."/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+    </TABLES>
+</XMLDB>

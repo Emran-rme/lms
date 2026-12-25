@@ -1,0 +1,85 @@
+
+/* جلوگیری از افتادن محتوا زیر فوتر ثابت */
+body, #page, #page-wrapper {
+  padding-bottom: 96px !important; /* هم‌قد با فوتر */
+}
+
+/* خود فوتر: همیشه کف صفحه، تمام عرض، بدون حاشیه‌های مزاحم */
+#page-footer.fanavarmoove-footer {
+  position: fixed !important;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2000;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* نوار طوسی ملایم‌تر */
+#page-footer.fanavarmoove-footer .fmv-bar {
+  background: #565a60;                  /* خاکستری ملایم‌تر از مشکی */
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+/* ظرف داخلی: وسط‌چین و قدبلندتر */
+#page-footer.fanavarmoove-footer .fmv-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 20px;                   /* ارتفاع بیشتر */
+  text-align: center;                   /* وسط‌چین */
+}
+
+/* متن */
+#page-footer.fanavarmoove-footer .fmv-text {
+  display: inline-block;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* لینک */
+#page-footer.fanavarmoove-footer .fmv-text a {
+  color: #fff !important;
+  text-decoration: underline;
+  font-weight: 500;
+}
+#page-footer.fanavarmoove-footer .fmv-text a:hover { opacity: .9; }
+
+/* حذف هر چیز اضافه در فوترهای Moove/Boost */
+#page-footer .developedby,
+#page-footer .madeby,
+#page-footer .themeby,
+#page-footer .moovepowered,
+#page-footer .credits,
+#page-footer .footer-credits,
+#page-footer .conecti,
+#page-footer .site-footer__bottom,
+#page-footer .supportlinks,
+#page-footer .support-links,
+#page-footer .app-badges,
+#page-footer .appbadges,
+#page-footer .store-badges,
+#page-footer .footer-info,
+#page-footer .logininfo,
+#page-footer .contact-support,
+#page-footer .contactus,
+#page-footer .helpdesk,
+#page-footer [class*="app-store"],
+#page-footer [class*="google-play"],
+#page-footer img[alt*="App Store"],
+#page-footer img[alt*="Google Play"] {
+  display: none !important;
+}
+
+/* موو گاهی margin-top برای #page-footer می‌دهد؛ صفرش کنیم */
+#page-footer { margin-top: 0 !important; }
+
+/* مطمئن شو در موبایل هم درست می‌ایستد */
+@media (max-width: 576px) {
+  body, #page, #page-wrapper { padding-bottom: 104px !important; }
+  #page-footer.fanavarmoove-footer .fmv-inner { padding: 24px 16px; }
+  #page-footer.fanavarmoove-footer .fmv-text { font-size: .96rem; }
+}
+

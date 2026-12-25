@@ -1,0 +1,154 @@
+{{!
+  theme_fanavarmoove/login — Pro centered card (like lms.syad.ir), no extras
+}}
+
+<div id="fan-login" class="fan-hero"
+     {{#coverimageurl}} style="--fan-cover:url('{{{coverimageurl}}}');" {{/coverimageurl}}>
+
+  {{! === Inline mobile-only CSS (scoped to this page) === }}
+  <style id="fan-auth-mobile-hotfix-css">
+    @media (max-width:820px), (max-height:820px){
+      /* استیج: از 100vh سخت پرهیز کن، اسکرول طبیعی */
+      .auth-stage{
+        display:block!important;
+        min-height:auto!important;
+        height:auto!important;
+        padding:24px 0!important;
+      }
+      /* کارت: اندازهٔ انسانی و تمام‌عرض امن */
+      .auth-card{
+        box-sizing:border-box!important;
+        width:100%!important;
+        max-width:min(96vw,480px)!important;
+        margin:8vh auto 6vh!important;
+        padding-left:16px!important;
+        padding-right:16px!important;
+      }
+    }
+  </style>
+
+  <div class="fan-bg" aria-hidden="true"></div>
+
+  <main class="fan-stage" role="main">
+    <section class="fan-card" aria-label="{{sitename}}">
+      {{#loginlogourl}}
+        <div class="fan-brand">
+          <img class="fan-logo" src="{{{loginlogourl}}}" alt="{{sitename}}">
+        </div>
+      {{/loginlogourl}}
+
+      <div class="fan-form pro">
+        {{> core/loginform }}
+      </div>
+
+      <div class="fan-actions">
+        {{#forgotpasswordurl}}
+          <a class="fan-ghostbtn" href="{{forgotpasswordurl}}">{{#str}} forgotaccount, core {{/str}}</a>
+        {{/forgotpasswordurl}}
+        {{#signupurl}}
+          <a class="fan-ghostbtn" href="{{signupurl}}">{{#str}} startsignup, core {{/str}}</a>
+        {{/signupurl}}
+        {{#canloginasguest}}
+          <a class="fan-ghostbtn" href="{{guestloginurl}}">{{#str}} loginguest, core {{/str}}</a>
+        {{/canloginasguest}}
+      </div>
+
+      {{#customcopyright}}
+        <div class="fan-copy small">{{{customcopyright}}}</div>
+      {{/customcopyright}}
+    </section>
+  </main>
+
+  {{! --- JS: consolidated auth hotfix (scoped to login/signup/forgot) --- }}
+  <script>
+  (function(){
+    var bodyId = document.body.id || "";
+    var isAuth = /page-login-(index|signup|forgot_password)/.test(bodyId);
+    if(!isAuth) return;
+
+    /* 0) اطمینان از متای viewport صحیح */
+    (function ensureViewport(){
+      var wanted = 'width=device-width, initial-scale=1, viewport-fit=cover';
+      var m = document.querySelector('meta[name="viewport"]');
+      if(!m){
+        m = document.createElement('meta');
+        m.setAttribute('name','viewport');
+        m.setAttribute('content', wanted);
+        document.head.appendChild(m);
+      } else {
+        m.setAttribute('content', wanted);
+      }
+    })();
+
+    /* 1) برچسب‌های کمکی برای هدف‌گیری CSS همین صفحه */
+    document.body.classList.add('auth-page-root');
+    var stage = document.querySelector('#region-main, #page-content, #page');
+    if(stage) stage.classList.add('auth-stage');
+    var card = document.querySelector('.loginform, form#login, form#signup, .mform, .generalbox, .card, .login-container, .login-wrapper');
+    if(card) card.classList.add('auth-card');
+
+    /* 2) Dynamic --vh (حل مشکل 100vh در iOS/Android) */
+    function setVH(){
+      var vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--fan-vh', (vh * 100) + 'px');
+    }
+    setVH();
+    window.addEventListener('resize', setVH);
+    window.addEventListener('orientationchange', setVH);
+
+    /* 3) تبدیل .btn-block قدیمی به w-100 */
+    document.querySelectorAll('.btn-block').forEach(function(el){
+      el.classList.remove('btn-block');
+      el.classList.add('w-100');
+    });
+
+    /* 4) خنثی‌سازی هر transform/scale روی ظرف‌های مشکوک (علت ریزنمایی) */
+    var suspects = document.querySelectorAll('#fan-login, #fan-login *, .login-wrapper, .login-container, .loginform, .mform, .card');
+    suspects.forEach(function(el){
+      el.style.transform = 'none';
+      el.style.transformOrigin = 'center center';
+    });
+
+    /* 5) محدودکردن رسانه‌ها که shrink-to-fit ایجاد نکنند */
+    (function clampMedia(){
+      var media = document.querySelectorAll('#fan-login img, #fan-login svg, #fan-login video, #fan-login canvas, .loginform img, .mform img');
+      media.forEach(function(el){ el.style.maxWidth = '100%'; el.style.height = 'auto'; });
+    })();
+
+    /* 6) حذف لینک/دکمه‌های مربوط به cookie داخل کارت (اختیاری مثل نسخهٔ تو) */
+    (card || document).querySelectorAll('a,button').forEach(function(el){
+      if(/\bcookie/i.test((el.textContent || '').trim())) el.remove();
+    });
+
+    /* 7) رنگ لینک‌های Signup/Forgot را قطعی مشکی کن (طبق بازخورد تو با JS جواب می‌دهد) */
+    (function forceLinkColor(){
+      var sel = [
+        'a[href*="/login/signup"]','a[href*="signup.php"]',
+        'a[href*="/login/forgot_password"]','a[href*="forgot_password.php"]',
+        '.loginform a.createaccount','.loginform a.forgetpass',
+        '.fan-actions a[href*="signup"]','.fan-actions a[href*="forgot"]',
+        '.btn.btn-link'
+      ].join(',');
+      document.querySelectorAll(sel).forEach(function(a){
+        a.style.color = '#000';
+        a.style.opacity = '1';
+        a.style.filter = 'none';
+      });
+    })();
+
+    /* 8) اطمینان از ارتفاع/عرض کارت بعد از رندر فرم‌های آژاکسی (Moove/Boost) */
+    window.setTimeout(function(){
+      var c = document.querySelector('.auth-card');
+      if(c){
+        c.style.boxSizing = 'border-box';
+        c.style.maxWidth = 'min(96vw, 480px)';
+        c.style.width = '100%';
+        c.style.margin = '8vh auto 6vh';
+        c.style.paddingLeft = '16px';
+        c.style.paddingRight = '16px';
+      }
+    }, 0);
+  })();
+  </script>
+
+</div>

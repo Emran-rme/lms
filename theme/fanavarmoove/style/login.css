@@ -1,0 +1,142 @@
+/* ===== FanavarMoove — Swish/Kasra style login ===== */
+
+/* رنگ پایه را از الگوی Swish حفظ می‌کنیم */
+:root{
+  --swish-primary-color: #31629f;      /* می‌توانی بعداً مچِ تم بزنی */
+  --swish-input-shadow:  #31629f25;
+  --swish-border-radius: 12px;         /* کمی گردتر برای استایل مدرن‌تر */
+}
+
+/* بک‌گراند: اگر تصویر تم وجود دارد موودل خودش ست می‌کند؛ ما فقط fallback می‌دهیم */
+body#page-login-index, .pagelayout-login{
+  min-height: 100vh;
+  background-color: #00bcd4 !important;    /* فیروزه‌ای در نبود تصویر */
+  background-attachment: fixed;
+}
+
+/* ظرف کلی صفحه: عمودی وسط؛ افقی چپ تا فضای بک‌گراند بماند */
+#page-login-index #page{
+  min-height: 100vh;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: clamp(16px, 3vw, 36px) !important;
+}
+
+/* گرید داخلی موودل را مجبور می‌کنیم فرم را بیاورد سمت چپ */
+#page-login-index #region-main,
+#page-login-index .login-wrapper,
+#page-login-index .login-container{
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+/* کارت لاگین — دقیقا حس Kasra: باریک، سفید، سایه لطیف، گوشه گرد */
+#page-login-index .login-container .loginform{
+  width: 100% !important;
+  max-width: 440px !important;                 /* پهنای کارت */
+  margin-left: clamp(12px, 7vw, 72px) !important; /* فاصله از لبه چپ */
+  margin-right: auto !important;
+  background: #fff !important;
+  border: 1px solid rgba(0,0,0,.06) !important;
+  border-radius: var(--swish-border-radius) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.18) !important;
+  overflow: hidden;
+}
+
+/* موودل در >=768px گاهی عرض 40% برای loginform می‌گذارد؛ بی‌اثر */
+@media (min-width:768px){
+  #page-login-index .login-container .loginform{ width: 100% !important; }
+}
+
+/* سربرگ کارت */
+#page-login-index .loginform .card-header{
+  background: #fff !important;
+  border: 0 !important;
+  padding: 24px 24px 8px !important;
+  text-align: right !important;
+}
+#page-login-index .loginform .card-title{
+  margin: 0 !important;
+  font-weight: 800 !important;
+  font-size: 1.55rem !important;
+  color: #32325d !important; /* طبق پالت Swish */ /* styles.css */
+}
+
+/* بدنه کارت */
+#page-login-index .loginform .card-body{
+  background: #fff !important;
+  padding: 18px 24px 22px !important;
+}
+
+/* لِیبِل‌ها و لینک‌ها */
+#page-login-index .loginform label{
+  color:#5D5C5D !important;                     /* text-main از Swish */
+  font-weight:600 !important;
+}
+#page-login-index .loginform a{
+  color: var(--swish-primary-color) !important; /* text-neutral از Swish */
+}
+#page-login-index .loginform a:hover{
+  opacity:.9;
+}
+
+/* فیلدها: گوشه‌گرد، پس‌زمینه لطیف، خط‌رنگی راست (حس swish/rtl.css) */
+#page-login-index .loginform .form-control{
+  background: #f8fafc !important;
+  border: 1px solid #e5e7eb !important;
+  color: #0f172a !important;
+  border-radius: var(--swish-border-radius) !important;
+  padding: 12px 14px !important;
+  box-shadow: inset -4px 0 0 var(--swish-primary-color),
+              0 0 0 0 transparent;
+}
+#page-login-index .loginform .form-control::placeholder{ color:#94a3b8 !important; }
+#page-login-index .loginform .form-control:focus{
+  outline: none !important;
+  border-color: #d1d5db !important;
+  box-shadow: inset -4px 0 0 var(--swish-primary-color),
+              0 0 0 3px var(--swish-input-shadow) !important;
+}
+
+/* دکمه ورود: آبی تم، تمام‌عرض، بولد */
+#page-login-index .loginform .btn{ width: 100% !important; }
+#page-login-index .loginform .btn-primary{
+  background: var(--swish-primary-color) !important;
+  border-color: var(--swish-primary-color) !important;
+  color: #fff !important;
+  border-radius: var(--swish-border-radius) !important;
+  padding: 12px 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: .2px;
+  transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 10px 30px -8px var(--swish-input-shadow) !important;
+}
+#page-login-index .loginform .btn-primary:hover{
+  filter: brightness(.95);
+  transform: translateY(-1px);
+}
+
+/* بخش‌های فرعی مثل "فراموشی رمز" و "ورود مهمان": مرزبندی لطیف */
+#page-login-index .loginform .card-footer{
+  background: #fff !important;
+  border-top: 1px dashed #e5e7eb !important;
+  color: #475569 !important;
+}
+
+/* موبایل: کارت وسطِ کامل صفحه و فاصله‌ها معقول */
+@media (max-width:640px){
+  #page-login-index #page{ justify-content: center !important; }
+  #page-login-index .login-container .loginform{
+    margin-left: 0 !important;
+    max-width: 92% !important;
+  }
+}
+
+/* اگر تم موودل تصویر بک‌گراند گذاشته، ما فقط پارالاکس نرم بدهیم */
+body#page-login-index{
+  background-size: cover;
+  background-position: center center;
+}

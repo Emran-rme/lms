@@ -1,0 +1,99 @@
+/* ===== FanavarMoove — Minimal Pro Login (No side options) ===== */
+
+/* Kill Moove on login */
+body#page-login-index, .pagelayout-login { min-height: 100vh; }
+#page-login-index #page,
+#page-login-index #page-content,
+#page-login-index #region-main,
+#page-login-index .container,
+#page-login-index .container-fluid,
+#page-login-index .row,
+#page-login-index .col,
+#page-login-index .login-wrapper,
+#page-login-index .login-container,
+#page-login-index .loginform {
+  width:100%!important; margin:0!important; padding:0!important;
+  max-width:none!important; float:none!important; display:block!important;
+  background:transparent!important; box-shadow:none!important; border:0!important;
+}
+
+/* Grid */
+.fan-login.two-col{ min-height:100vh; display:grid; grid-template-columns: 1.1fr 0.9fr; }
+@media (max-width: 992px){ .fan-login.two-col{ grid-template-columns: 1fr; } }
+html[dir="rtl"] .fan-login.two-col{ direction: rtl; }
+
+/* Cover */
+.fan-cover{
+  position:relative;
+  background:
+    radial-gradient(120% 120% at 80% 10%, rgba(255,255,255,.08), rgba(0,0,0,.2)),
+    linear-gradient(135deg, #0ea5e9 0%, #22d3ee 40%, #2563eb 100%);
+  background-blend-mode: overlay, normal;
+}
+.fan-cover{ background-image: url([[pix:theme|loginbg]]), radial-gradient(120% 120% at 80% 10%, rgba(255,255,255,.08), rgba(0,0,0,.2)), linear-gradient(135deg, #0ea5e9 0%, #22d3ee 40%, #2563eb 100%); background-size: cover, cover, cover; background-position: center, center, center; }
+.fan-cover__overlay{ position:absolute; inset:0; backdrop-filter: saturate(120%) blur(0px); }
+.fan-cover__logo{ position:absolute; top:24px; inset-inline-end:24px; }
+.fan-cover__logo img{ max-height:72px; width:auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.25)); }
+.fan-cover__text{ position:absolute; inset-inline:10%; bottom:10%; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.25); }
+.fan-cover__title{ margin:0 0 6px; font-weight:900; letter-spacing:.2px; font-size: clamp(22px,3.2vw,38px); }
+.fan-cover__subtitle{ margin:0; opacity:.9; font-weight:600; }
+
+/* Form side */
+.fan-formcol{ display:grid; place-items:center; padding: clamp(16px,4vw,56px); background:
+  linear-gradient(180deg,#f8fbff 0%, #f3f7fb 100%); }
+
+/* Card (glass) */
+.fan-card{
+  width:100%; max-width:520px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(17,24,39,.06);
+  border-radius: 18px;
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 30px 80px -10px rgba(17,24,39,.22);
+  padding: clamp(22px,3vw,28px);
+}
+.fan-title{ margin:4px 0 18px; text-align:center; font-weight:900; font-size:26px; color:#0f172a; }
+
+/* Form controls (works with Moodle core markup) */
+.fan-form .form-control{
+  background:#f8fafc; border:1px solid #e5e7eb; color:#0f172a;
+  border-radius:12px; padding:12px 14px; transition: box-shadow .2s, transform .05s;
+}
+.fan-form .form-control:focus{ outline:none; border-color:#c7ced6; box-shadow:0 0 0 3px #31629f25; }
+.fan-form .btn, .fan-form button[type="submit"]{
+  width:100%; background:#1f5fb3; color:#fff; border:0; border-radius:12px;
+  padding:12px 14px; font-weight:800; letter-spacing:.2px;
+  box-shadow:0 18px 42px -10px rgba(31,95,179,.45); transition: transform .05s, filter .2s;
+}
+.fan-form .btn:hover, .fan-form button[type="submit"]:hover{ filter:brightness(.96); transform:translateY(-1px); }
+
+/* Links */
+.fan-links{ margin-top:14px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; font-size:.95rem; }
+.fan-link{ color:#1f5fb3; text-decoration:underline; }
+.fan-link.strong{ font-weight:800; }
+.fan-link:hover{ opacity:.9; }
+.fan-copy{ margin-top:12px; text-align:center; color:#6b7280; }
+
+/* Mobile tuning */
+@media (max-width: 992px){
+  .fan-cover{ min-height: 36vh; }
+  .fan-formcol{ min-height: 64vh; }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark){
+  .fan-formcol{ background: linear-gradient(180deg,#0b1220 0%, #0a1020 100%); }
+  .fan-card{
+    background: rgba(15,23,42,.62);
+    border: 1px solid rgba(148,163,184,.14);
+    box-shadow: 0 30px 80px -10px rgba(2,6,23,.6);
+  }
+  .fan-title{ color:#e5e7eb; }
+  .fan-form .form-control{ background:#0b1220; border-color:#334155; color:#e5e7eb; }
+  .fan-form .form-control:focus{ border-color:#60a5fa; box-shadow:0 0 0 3px rgba(96,165,250,.25); }
+  .fan-form .btn, .fan-form button[type="submit"]{
+    background:#60a5fa; box-shadow:0 18px 42px -10px rgba(96,165,250,.45);
+  }
+  .fan-link{ color:#7dd3fc; }
+  .fan-copy{ color:#94a3b8; }
+}

@@ -1,0 +1,38 @@
+/* === Local Vazir faces served by Moodle === */
+@font-face {
+  font-family: 'Vazir';
+  src: url([[font:theme_fanavarmoove|Vazir.woff2]]) format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url([[font:theme_fanavarmoove|Vazir-Bold.woff2]]) format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url([[font:theme_fanavarmoove|Vazir-Light.woff2]]) format('woff2');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url([[font:theme_fanavarmoove|Vazir-Medium.woff2]]) format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazir';
+  src: url([[font:theme_fanavarmoove|Vazir-Thin.woff2]]) format('woff2');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+
+/* Bootstrap variables at build time */
+$font-family-sans-serif: "Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif !default;
+$font-family-base: $font-family-sans-serif !default;
+$headings-font-family: "Vazir", Arial, sans-serif !default;
+
+/* Runtime CSS vars used by Moove */
+:root {
+  --vazir-font: "Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --bs-font-sans-serif: "Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  --bs-body-font-family: "Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+}

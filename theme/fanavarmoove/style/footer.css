@@ -1,0 +1,76 @@
+/* theme_fanavarmoove/style/footer.css — footer: auto-at-bottom (not fixed) */
+
+/* 1) پایهٔ Flex تا فوتر ته صفحه بنشیند وقتی محتوا کم است */
+html, body { height: 100%; }
+#page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2) خود فوتر: دیگر fixed نیست؛ ته ستون می‌نشیند */
+#page-footer.fanavarmoove-footer{
+  position: static !important;    /* حذف fixed */
+  margin-top: auto !important;    /* هل داده می‌شود به انتهای ستون */
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 3) نوار فوتر شیک‌تر با ارتفاع کمتر */
+#page-footer.fanavarmoove-footer .fmv-bar{
+  background: #565a60 !important;
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+#page-footer.fanavarmoove-footer .fmv-inner{
+  max-width: 1200px;
+  margin: 0 auto !important;
+  padding: 14px 18px !important;  /* ارتفاع کمتر از قبل */
+  text-align: center !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#page-footer.fanavarmoove-footer .fmv-text{
+  color: #fff !important;
+  font-size: .98rem !important;
+  line-height: 1.8 !important;
+  font-weight: 400 !important;
+}
+#page-footer.fanavarmoove-footer .fmv-text a{
+  color: #fff !important;
+  text-decoration: underline !important;
+  font-weight: 500 !important;
+}
+
+/* 4) هر padding-bottom قبلی را خنثی کن تا فاصله الکی نماند */
+body, #page, #page-wrapper { padding-bottom: 0 !important; }
+
+/* 5) مخفی‌سازی اضافات موو (در صورت وجود) */
+#page-footer .developedby,
+#page-footer .madeby,
+#page-footer .themeby,
+#page-footer .moovepowered,
+#page-footer .credits,
+#page-footer .footer-credits,
+#page-footer .conecti,
+#page-footer .site-footer__bottom,
+#page-footer .supportlinks,
+#page-footer .support-links,
+#page-footer .app-badges,
+#page-footer .appbadges,
+#page-footer .store-badges,
+#page-footer .footer-info,
+#page-footer .logininfo,
+#page-footer .contact-support,
+#page-footer .contactus,
+#page-footer .helpdesk,
+#page-footer [class*="app-store"],
+#page-footer [class*="google-play"],
+#page-footer img[alt*="App Store"],
+#page-footer img[alt*="Google Play"]{
+  display: none !important;
+}

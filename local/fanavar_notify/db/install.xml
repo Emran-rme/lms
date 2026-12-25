@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/fanavar_notify/db" VERSION="2025102100" COMMENT="fanavar notify" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TABLES>
+
+    <TABLE NAME="local_fnotify_rules" COMMENT="Notification rules">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="eventkey" TYPE="char" LENGTH="50" NOTNULL="true"/>
+        <FIELD NAME="conditions" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="channel" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="sms"/>
+        <FIELD NAME="template" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="throttle" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="seconds min gap per user/rule"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="eventkey_idx" UNIQUE="false" FIELDS="eventkey"/>
+        <INDEX NAME="enabled_idx" UNIQUE="false" FIELDS="enabled"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_fnotify_queue" COMMENT="Pending notifications">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="ruleid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="payload" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="pending"/>
+        <FIELD NAME="trycount" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="lasttry" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="err" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="rule_fk" TYPE="foreign" FIELDS="ruleid" REFTABLE="local_fnotify_rules" REFFIELDS="id" ONDELETE="CASCADE"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="status_idx" UNIQUE="false" FIELDS="status"/>
+        <INDEX NAME="userid_idx" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_fnotify_log" COMMENT="Delivery logs">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="queueid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="httpcode" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="response" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="sentat" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="queue_fk" TYPE="foreign" FIELDS="queueid" REFTABLE="local_fnotify_queue" REFFIELDS="id" ONDELETE="CASCADE"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="sentat_idx" UNIQUE="false" FIELDS="sentat"/>
+      </INDEXES>
+    </TABLE>
+
+  </TABLES>
+</XMLDB>

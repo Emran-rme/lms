@@ -1,0 +1,44 @@
+/* theme_fanavarmoove/style/vazir.css — Direct CSS (no SCSS) */
+@font-face{
+  font-family:'Vazir';
+  src:url([[font:theme_fanavarmoove|Vazir.woff2]]) format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Vazir';
+  src:url([[font:theme_fanavarmoove|Vazir-Bold.woff2]]) format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Vazir';
+  src:url([[font:theme_fanavarmoove|Vazir-Medium.woff2]]) format('woff2');
+  font-weight:500; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Vazir';
+  src:url([[font:theme_fanavarmoove|Vazir-Light.woff2]]) format('woff2');
+  font-weight:300; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Vazir';
+  src:url([[font:theme_fanavarmoove|Vazir-Thin.woff2]]) format('woff2');
+  font-weight:200; font-style:normal; font-display:swap;
+}
+
+:root{
+  --vazir-font:"Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --bs-font-sans-serif:"Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --bs-body-font-family:"Vazir", Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+html, body, #page{ font-family:var(--vazir-font)!important; }
+
+#page *:not(i):not(.fa):not([class*="fa-"]):not(.icon):not(.iconsmall):not(.iconlarge){
+  font-family:var(--vazir-font)!important;
+}
+
+/* Debug line to verify this sheet loads (remove later) */
+body#page-admin-themeselector::after{
+  content:"vazir.css loaded"; position:fixed; bottom:8px; left:8px;
+  background:rgba(0,0,0,.6); color:#fff; padding:2px 6px; border-radius:6px; font-size:11px; z-index:99999;
+}

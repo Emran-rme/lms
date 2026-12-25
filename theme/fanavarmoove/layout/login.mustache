@@ -1,0 +1,23 @@
+{{> core/head }}
+<div id="page" class="container-fluid">
+  <div id="page-content" class="row">
+    <section id="region-main" class="col-12">
+      <div class="login-side">
+        <div class="brand">
+          {{# loginlogourl }}
+            <img src="{{loginlogourl}}" alt="{{sitename}}">
+          {{/ loginlogourl }}
+          {{^ loginlogourl }}
+            <span>{{sitename}}</span>
+          {{/ loginlogourl }}
+        </div>
+        <h2>{{# str }} login, core {{/ str }}</h2>
+        <p>{{ sitename }}</p>
+      </div>
+      <div class="login-form">
+        {{{ output.main_content }}}
+      </div>
+    </section>
+  </div>
+</div>
+{{> core/footer }}

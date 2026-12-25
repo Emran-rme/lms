@@ -1,0 +1,77 @@
+/* ============================
+   FanavarMoove — extra.scss (FINAL)
+   - Vazir everywhere
+   - Clean, fixed footer (centered, taller, lighter gray)
+   ============================ */
+
+/* -- Vazir global apply (non-icon text) -- */
+html, body { font-family: var(--vazir-font) !important; }
+#page *:not(i):not(.fa):not([class*="fa-"]):not(.icon):not(.iconsmall):not(.iconlarge) {
+  font-family: var(--vazir-font) !important;
+}
+h1,h2,h3,h4,h5,h6 { font-family: var(--vazir-font) !important; font-weight: 700; }
+.navbar, .btn, .dropdown-menu, .breadcrumb, .modal, .popover, .tooltip { font-family: var(--vazir-font) !important; }
+input, textarea, select, .form-control, .mform, table, th, td, legend, label { font-family: var(--vazir-font) !important; }
+.editor_atto, .editor_atto_content, .tox, .tox * { font-family: var(--vazir-font) !important; }
+.card, .block, .coursebox, .coursecard, .dashboard-card { font-family: var(--vazir-font) !important; }
+html[dir="rtl"], html[lang|="fa"], html[lang="fa-IR"] { font-family: var(--vazir-font) !important; }
+
+/* ============================
+   Footer (FanavarMoove) — centered, fixed-bottom, taller, lighter gray
+   ============================ */
+
+/* جلوگیری از افتادن محتوا زیر فوتر ثابت */
+body, #page, #page-wrapper {
+  padding-bottom: 96px !important; /* هم‌قد با فوتر */
+}
+
+/* خود فوتر: همیشه کف صفحه و تمام عرض */
+#page-footer.fanavarmoove-footer {
+  position: fixed !important;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2000;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* نوار طوسی ملایم‌تر */
+#page-footer.fanavarmoove-footer .fmv-bar {
+  background: #565a60;                    /* طوسی تیره اما ملایم */
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+/* ظرف داخلی: وسط‌چین و قدبلندتر */
+#page-footer.fanavarmoove-footer .fmv-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 20px;                     /* ارتفاع بیشتر */
+  text-align: center;                     /* وسط‌چین */
+}
+
+/* متن و لینک */
+#page-footer.fanavarmoove-footer .fmv-text {
+  display: inline-block;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.9;
+  font-weight: 400;
+}
+#page-footer.fanavarmoove-footer .fmv-text a {
+  color: #fff !important;
+  text-decoration: underline;
+  font-weight: 500;
+}
+#page-footer.fanavarmoove-footer .fmv-text a:hover { opacity: .9; }
+
+/* موو گاهی margin-top برای فوتر می‌دهد؛ صفرش کن */
+#page-footer { margin-top: 0 !important; }
+
+/* موبایل */
+@media (max-width: 576px) {
+  body, #page, #page-wrapper { padding-bottom: 104px !important; }
+  #page-footer.fanavarmoove-footer .fmv-inner { padding: 24px 16px; }
+  #page-footer.fanavarmoove-footer .fmv-text { font-size: .96rem; }
+}
